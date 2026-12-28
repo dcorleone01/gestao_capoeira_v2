@@ -12,6 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        $middleware->trustProxies(at: '*');
+
         // CORREÇÃO: Sintaxe correta para registrar aliases no Laravel 11
         $middleware->alias([
             'nivel' => \App\Http\Middleware\VerificarNivelAcesso::class,
